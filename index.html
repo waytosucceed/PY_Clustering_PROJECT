@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width: device-width, initial-scale=1.0">
+    <title>PROJECT</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffde57;
+            text-align: center;
+            color: #333;
+            word-wrap: break-word;
+        }
+
+        .header {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 5px 30px;
+            background-color: white;
+            text-align: left;
+        }
+
+        .logo {
+            width: 5%;
+        }
+
+        img {
+            vertical-align: middle;
+        }
+
+        .header-image {
+            width: 30%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            margin: 1rem 2rem;
+            padding: 1rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #007bff;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.5;
+            margin: 20px 2rem;
+            margin-bottom: 0 !important;
+        }
+
+        .highlight {
+            background: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .image-container {
+            margin: 20px 0;
+        }
+
+        .image-container img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer {
+            background: #007bff;
+            color: #fff;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+
+        ol {
+            li {
+                margin-bottom: 0.7rem;
+            }
+        }
+
+        .instruction-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .instruction-img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Style for hidden image */
+        .hidden-image {
+            display: none;
+            margin-top: 20px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+    <div style="display: flex;font-size: 1.8rem;text-align: center;">
+     
+        <div style="width: 50%;text-align: center;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://github.com/WayToSucceed-Coding/website_users_data.git" target="_blank" class="button">👉🏽 Data set</a>
+    </p>
+        </div>
+        <div style="width: 50%;text-align: center;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://colab.research.google.com/drive/1GX2zDkqxNBL1BtNH3e-mLEDO4yGSkXQi?usp=sharing" target="_blank" class="button">👉🏽 Project Template</a>
+    </p>
+        </div>
+    </div>
+    <div class="container">
+
+        <h1>Website User Segmentation Using K-Means Clustering</h1>
+        <p style="font-size: 1.5rem;text-align: left;">
+        In this project, you will use <b>K-Means Clustering</b> to segment website users based on their browsing behavior. Websites often analyze user activity to understand different types of visitors. Some users quickly browse a few pages, while others spend more time exploring many pages.
+<br>You will use clustering to discover natural groups of users based on their <b>time spent on the website</b> and the <b>number of pages viewed</b>. By the end of this project, you will be able to identify different types of users such as <b>casual browsers</b>, <b>regular users</b>, and <b>power users</b>.
+<br><br><b style="color: blueviolet;">Task 1: Upload the Dataset</b>
+ 
+<br><b>Step 1:</b> Import <b>files</b> from <b>google.colab</b>.
+<br><b>Step 2:</b> Use the <b>upload()</b> function of <b>files</b> to upload the dataset <b>website_users_data.csv</b>.
+<br><br><b style="color: blueviolet;">Task 2: Import the Required Libraries</b>
+
+
+<br><b>Step 1:</b> Import the <b> pandas</b> library with the nickname <b>pd</b>.
+<br><b>Step 2:</b> Import <b>matplotlib.pyplot</b> with the nickname <b>plt</b>.
+<br><b>Step 3:</b> Import <b>KMeans</b> <b>from sklearn.cluster</b>.
+<br><br><b style="color: blueviolet;">Task 3: Load the Dataset</b>
+
+
+<br><b>Step 1:</b> Use the <b>read_csv()</b> function of the <b>pandas</b> library to load the dataset and store it in a DataFrame named <b>df</b>.
+<br><b>Step 2:</b> Preview the first few rows of the dataset using <b>df.head()</b>.
+<br>The dataset contains the following columns:
+
+        </p>
+
+        <ul  style="font-size: 1.5rem;text-align: left;">
+            <li><b>time_on_site_mins:</b> Average time spent on the website per visit (in minutes)</li>
+<li><b>pages_viewed:</b> Average number of pages viewed per visit</li>
+<li><b>monthly_visits:</b> Number of visits per month</li>
+        </ul>
+        <p style="font-size: 1.5rem;text-align: left;">
+           <b style="color: blueviolet;">Task 4: Visualise the Data</b>
+ 
+<br><b>Step 1:</b> Use the <b>scatter()</b> function of <b>matplotlib.pyplot</b> to create a scatter plot. Plot <b>df['time_on_site_mins']</b> on the x-axis and <b>df['pages_viewed']</b> on the y-axis.
+<br><b>Step 2:</b> Use the <b>s</b> and <b>alpha</b> parameters to style the dots.
+<br><b>Step 3:</b> Use the <b>xlabel()</b> function to label the x-axis and the <b>ylabel()</b> function to label the y-axis.
+<br><b>Step 4:</b> Use the <b>title()</b> function to add a title to the chart.
+<br><b>Step 5:</b> Use the <b>grid()</b> function to add background grid lines, then use the <b>show()</b> function to display the chart.
+<br><br><b style="color: blueviolet;">Task 5: Prepare the Data</b>
+
+
+<br><b>Step 1:</b> Select the <b>time_on_site_mins</b> and <b>pages_viewed</b> columns from the DataFrame using <b>double brackets</b> and store them in <b>X</b>.
+<br><br><b style="color: blueviolet;">Task 6: Find the Optimal Number of Clusters</b>
+ 
+<br><b>Step 1:</b> Create an empty list called <b>inertia_values</b>.
+<br><b>Step 2:</b> Write a loop using <b>range(1, 11)</b> to try different values of <b>K</b> from 1 to 10.
+<br><b>Step 3:</b> Inside the loop, create a <b>KMeans</b> model with <b>n_clusters = k</b>, <b>random_state = 42</b>, and <b>n_init = 10</b>.
+<br><b>Step 4:</b> Train the model using the <b>fit()</b> method on <b>X</b>.
+<br><b>Step 5:</b> Append the value <b>kmeans.inertia_</b> to the <b>inertia_values</b> list.
+<br><b>Step 6:</b> Use the <b>plot()</b> function of <b>matplotlib.pyplot</b> to draw the Elbow Curve with <b>range(1, 11)</b> on the x-axis and <b>inertia_values</b> on the y-axis.
+<br><b>Step 7:</b> Use the <b>xlabel()</b>, <b>ylabel()</b>, and <b>title()</b> functions to label the chart, then use the <b>show()</b> function to display the graph.
+<br><br><b style="color: blueviolet;">Task 7: Build and Train the K-Means Model</b>
+
+
+<br><b>Step 1:</b> Choose an appropriate number of clusters from the Elbow Curve (for example <b>K = 3</b>).
+<br><b>Step 2:</b> Create a <b>KMeans</b> model object with <b>n_clusters = 3</b>, <b>random_state = 42</b>, and <b>n_init = 10</b>.
+<br><b>Step 3:</b> Train the model using the <b>fit()</b> method and pass <b>X</b> as the input data.
+<br><br><b style="color: blueviolet;">Task 8: Visualise the Clusters</b>
+
+
+<br><b>Step 1:</b> Use <b>kmeans.labels_</b> to get the cluster labels and store them in a variable called <b>cluster_labels</b>.
+<br><b>Step 2:</b> Add these labels to the DataFrame as a new column named <b>cluster</b>.
+<br><b>Step 3:</b> Use the <b>scatter()</b> function of <b>matplotlib.pyplot </b>to plot customers belonging to <b>Cluster 0</b> using
+ <br><b>df[df['cluster'] == 0]['time_on_site_mins']</b> on the x-axis and
+ <br><b>df[df['cluster'] == 0]['pages_viewed'</b>] on the y-axis.
+<br><b>Step 4:</b> Use the <b>scatter()</b> function again to plot <b>Cluster 1</b> using
+ <br><b>df[df['cluster'] == 1]['time_on_site_mins']</b> and
+ <br><b>df[df['cluster'] == 1]['pages_viewed']</b>.
+<br><b>Step 5:</b> Use the <b>scatter()</b> function again to plot <b>Cluster 2</b> using
+ <br><b>df[df['cluster'] == 2]['time_on_site_mins']</b> and
+ <br><b>df[df['cluster'] == 2]['pages_viewed']</b>.
+<br><b>Step 6:</b> Use <b>kmeans.cluster_centers_</b> to plot the cluster centers using <b>marker='*'</b>, <b>s=300</b>, and <b>c='black'</b> so they stand out.
+<br><b>Step 7:</b> Use the <b>xlabel()</b>, <b>ylabel()</b>, and <b>title()</b> functions to label the chart.
+<br><b>Step 8:</b> Use the <b>legend()</b> function to show cluster labels and the <b>grid()</b> function to add background grid lines.
+<br><b>Step 9:</b> Use the <b>show()</b> function to display the graph.
+        </p>
+
+       
+
+       
+<!--        
+ <div style="text-align: left;">
+            <button class="button" id="showImageBtn">Sample Output</button>
+        </div> -->
+
+        <!-- Hidden Images -->
+
+        <img style="width: 60%;" src="1.gif" alt="Sample GIF" id="sampleImage1" class="hidden-image">
+      
+       
+
+      
+
+   
+
+    </div>
+
+    <script>
+        // Get the image and button elements
+
+        var image1 = document.getElementById("sampleImage1");
+
+        var button = document.getElementById("showImageBtn");
+
+        // When the user clicks the button, toggle the visibility of both images
+        button.onclick = function () {
+            if (image1.style.display === "none" || image1.style.display === "") {
+
+                image1.style.display = "block"; // Show the second image
+            } else {
+
+                image1.style.display = "none"; // Hide the first image
+                // Hide the second image
+            }
+        }
+    </script>
+
+</body>
+
+</html>
